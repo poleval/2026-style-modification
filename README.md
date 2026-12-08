@@ -45,6 +45,9 @@ Additionally, we provide a labeled public_dev.json dataset for independent exper
 > **Important:** The Train, Test A, and Test B datasets are **work-disjoint**: fragments from the same literary work never appear in more than one split. This reduces the influence of work-specific vocabulary, characters, events, and topics on authorship recognition.
 
 The public_dev dataset follows a different setup: it contains previously unseen fragments from literary works that are also represented in the Train dataset. However, the specific fragments included in public_dev were not used during model training. Therefore, public_dev is intended for experimentation and debugging rather than as an independent, work-disjoint evaluation set.
+
+**Updated:** In the Test B dataset, all named entities have been replaced with `X`.
+
 ## Submission and Evaluation
 
 ### Local Experiments
@@ -103,6 +106,14 @@ Unlike local experiments, official submissions will be evaluated using a **surpr
 **Official evaluation results will be updated twice daily** and will determine the scores used in the official leaderboard.
 
 **Important:** Results obtained with the publicly available Polish RoBERTa models are intended solely for local experimentation. Only scores returned by the official PolEval evaluation system will count toward the competition ranking.
+
+**Updated:** Based on the solutions submitted during the development phase (Test A), the final evaluation (Test B) will include three separate tracks, each with its own leaderboard:
+
+- **Linguistic changes only** – solutions relying exclusively on linguistic modifications, such as changes in vocabulary, syntax, punctuation, or grammatical structures.
+- **Linguistic changes + tokenizer attacks** – solutions combining linguistic modifications with adversarial techniques designed to disrupt the model's tokenization process.
+- **Unicode only** – solutions relying exclusively on adversarial techniques designed to disrupt the model's tokenization process (e.g., Unicode-based perturbations), without introducing stylistic changes to the original text.
+
+Participants must submit their solutions to the appropriate track according to the type of transformations applied.
 
 ## Evaluation measures
 
