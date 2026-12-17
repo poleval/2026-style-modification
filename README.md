@@ -334,7 +334,7 @@ where $c_i$ is the number of correct human authorship judgments and $a_i$ is the
 
 The following metrics are reported in the extended leaderboards:
 
-- **Annotated Examples:** the number of successfully attacked examples evaluated by human annotators, relative to the fixed evaluation sample size of 26.
+- **Annotated Examples:** the number of successfully attacked examples evaluated by human annotators, relative to the fixed evaluation sample size of 26. For Track 2 (Linguistic changes + tokenizer attacks), human evaluation was restricted to examples for which linguistic modifications alone were sufficient to cause model misclassification, independently of any tokenizer-level perturbations.
 - **Human Accuracy (raw):** the mean per-example proportion of correct human authorship judgments, calculated exclusively over the annotated examples. Each example contributes equally, regardless of the number of judgments it received.
 - **Joint Score (J):** the combined measure of attack success and human authorship recognition, calculated over the fixed evaluation sample size. Unsuccessful attacks contribute zero to this measure.
 
