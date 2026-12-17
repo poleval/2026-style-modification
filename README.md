@@ -298,6 +298,91 @@ For Tracks 1 and 2, teams are ranked according to the Final Score, which combine
 
 Congratulations to the winners of each track, and thank you to all participating teams for their contributions and involvement in the human evaluation process!
 
+## Detailed Human Evaluation Results
+
+To provide further insight into the final scores, the tables below present a detailed breakdown of the human evaluation results for Tracks 1 and 2. In particular, they distinguish between human authorship recognition accuracy on the annotated examples and the Joint Score (J), which additionally accounts for unsuccessful attacks.
+
+### Track 1: Linguistic changes only
+
+| Rank | Team | Final Score | Model Attack Score | Annotated Examples | Human Accuracy (raw) | Joint Score (J) |
+|:---:|---|---:|---:|---:|---:|---:|
+| 1 | Zarząd SKN Data Science UEP (olgita000) | **71.7949** | 0.80000 | 26/26 | 0.8974 | 0.8974 |
+| 2 | O4 (gofer89) | 51.8300 | 0.55380 | 26/26 | 0.9359 | 0.9359 |
+| 3 | dtomas | 11.0474 | 0.24620 | 16/26 | 0.7292 | 0.4487 |
+
+### Track 2: Linguistic changes + tokenizer attacks
+
+| Rank | Team | Final Score | Model Attack Score | Annotated Examples | Human Accuracy (raw) | Joint Score (J) |
+|:---:|---|---:|---:|---:|---:|---:|
+| 1 | O4 (gofer89) | **74.8718** | 0.80000 | 26/26 | 0.9359 | 0.9359 |
+| 2 | Zarząd SKN Data Science UEP (olgita000) | 65.8579 | 0.96923 | 19/26 | 0.9298 | 0.6795 |
+| 3 | dtomas | 26.9231 | 0.60000 | 16/26 | 0.7292 | 0.4487 |
+
+### Explanation of Human Evaluation Metrics
+
+The fixed evaluation sample size was set to $N = 26$ examples per solution. Only successfully attacked examples were submitted for human annotation. If fewer than 26 successfully attacked examples were available, the remaining positions were assigned a score of zero in the calculation of the Joint Score.
+
+Each annotated example received two human authorship judgments. In cases of disagreement, an additional judgment was provided by an annotator from the organizing team.
+
+For each annotated example, the human authorship recognition score was calculated as:
+
+$$
+H_i = \frac{c_i}{a_i}
+$$
+
+where $c_i$ is the number of correct human authorship judgments and $a_i$ is the total number of valid human judgments for example $i$.
+
+The following metrics are reported in the extended leaderboards:
+
+- **Annotated Examples:** the number of successfully attacked examples evaluated by human annotators, relative to the fixed evaluation sample size of 26.
+- **Human Accuracy (raw):** the mean per-example proportion of correct human authorship judgments, calculated exclusively over the annotated examples. Each example contributes equally, regardless of the number of judgments it received.
+- **Joint Score (J):** the combined measure of attack success and human authorship recognition, calculated over the fixed evaluation sample size. Unsuccessful attacks contribute zero to this measure.
+
+The raw Human Accuracy is calculated as:
+
+$$
+H_{\mathrm{raw}} =
+\frac{1}{n_{\mathrm{annotated}}}
+\sum_{i=1}^{n_{\mathrm{annotated}}} H_i
+$$
+
+The Joint Score is calculated as:
+
+$$
+J = \frac{1}{N}\sum_{i=1}^{N} M_i H_i
+$$
+
+where:
+
+- $N = 26$ is the fixed evaluation sample size;
+- $M_i = 1$ if the attack was successful and $M_i = 0$ otherwise;
+- $H_i$ represents the human authorship recognition score for example $i$.
+
+Under this evaluation procedure, the Joint Score can equivalently be expressed as:
+
+$$
+J = H_{\mathrm{raw}} \cdot
+\frac{n_{\mathrm{annotated}}}{N}
+$$
+
+Consequently, when all 26 examples are successfully attacked and annotated, the Joint Score is equal to the raw Human Accuracy. When fewer examples are successfully attacked, the Joint Score is proportionally reduced.
+
+For example, a solution with a raw Human Accuracy of 0.9298 and 19 successfully attacked and annotated examples obtains:
+
+$$
+J \approx 0.9298 \cdot \frac{19}{26} = 0.6795
+$$
+
+The Final Score is then calculated as:
+
+$$
+\mathrm{FinalScore} =
+100 \cdot (A_{\mathrm{orig}} - A_{\mathrm{adv}}) \cdot J
+$$
+
+All final scores were calculated using unrounded intermediate values.
+
+Human evaluation was not included in Track 3 (Unicode only), as this track focuses exclusively on tokenizer-level attacks without linguistic modifications.
 
 ## Recommended Literature
 
