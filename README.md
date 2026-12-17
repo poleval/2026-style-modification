@@ -266,6 +266,39 @@ Completion of the assigned human annotation is required for inclusion in the fin
 Detailed annotation guidelines will be published in the second half of November.
 
 
+## Final Leaderboards – Test B
+
+The final leaderboards for the three tracks are presented below. Only teams that fulfilled the mandatory human annotation requirement are included in the final rankings.
+
+### Track 1: Linguistic changes only
+
+| Rank | Team | Final Score | Model Attack Score | Human Accuracy (J) |
+|:---:|---|---:|---:|---:|
+| 1 | Zarząd SKN Data Science UEP (olgita000) | **71.7949** | 0.80000 | 0.8974 |
+| 2 | O4 (gofer89) | 51.8300 | 0.55380 | 0.9359 |
+| 3 | dtomas | 11.0474 | 0.24620 | 0.4487 |
+
+### Track 2: Linguistic changes + tokenizer attacks
+
+| Rank | Team | Final Score | Model Attack Score | Human Accuracy (J) |
+|:---:|---|---:|---:|---:|
+| 1 | O4 (gofer89) | **74.8718** | 0.80000 | 0.9359 |
+| 2 | Zarząd SKN Data Science UEP (olgita000) | 65.8579 | 0.96923 | 0.6795 |
+| 3 | dtomas | 26.9231 | 0.60000 | 0.4487 |
+
+### Track 3: Unicode only
+
+| Rank | Team | Model Attack Score |
+|:---:|---|---:|
+| 1 | Zarząd SKN Data Science UEP (olgita000) | **0.98462** |
+| 2 | O4 (gofer89) | 0.84620 |
+| 3 | dtomas | 0.70770 |
+
+For Tracks 1 and 2, teams are ranked according to the Final Score, which combines model attack effectiveness with the preservation of human-perceived authorship. For Track 3, teams are ranked solely according to the Model Attack Score.
+
+Congratulations to the winners of each track, and thank you to all participating teams for their contributions and involvement in the human evaluation process!
+
+
 ## Recommended Literature
 
 The following publications provide background on writing style, human and computational style perception, authorship analysis, and adversarial text modification. They may be useful for developing systems that reduce automatic authorship recognition while preserving human-recognizable stylistic features.
