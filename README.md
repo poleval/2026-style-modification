@@ -268,6 +268,20 @@ Detailed annotation guidelines will be published in the second half of November.
 
 ## Final Leaderboards – Test B
 
+## Overall Final Leaderboard
+
+The overall ranking is based on the teams' placements across all three tracks.
+
+| Overall Rank | Team | Track 1 | Track 2 | Track 3 |
+|:---:|---|:---:|:---:|:---:|
+| **1** | **Zarząd SKN Data Science UEP (olgita000)** | 1st | 2nd | 1st |
+| **2** | **O4 (gofer89)** | 2nd | 1st | 2nd |
+| **3** | **dtomas** | 3rd | 3rd | 3rd |
+
+Zarząd SKN Data Science UEP secured first place in the overall ranking by winning two of the three tracks and finishing second in the remaining track. O4 finished second overall, winning one track and securing second place in the other two. The dtomas team finished third in all three tracks.
+
+Congratulations to the overall winners and the winners of the individual tracks! Thank you to all participating teams for their contributions and involvement in the human evaluation process.
+
 The final leaderboards for the three tracks are presented below. Only teams that fulfilled the mandatory human annotation requirement are included in the final rankings.
 
 ### Track 1: Linguistic changes only
