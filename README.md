@@ -300,7 +300,7 @@ Congratulations to the winners of each track, and thank you to all participating
 
 ## Detailed Human Evaluation Results
 
-To provide further insight into the final scores, the tables below present a detailed breakdown of the human evaluation results for Tracks 1 and 2. In particular, they distinguish between human authorship recognition accuracy on the annotated examples and the Joint Score (J), which additionally accounts for unsuccessful attacks.
+To provide further insight into the final scores, the tables below present a detailed breakdown of the human evaluation results for Tracks 1 and 2. In particular, they distinguish between human authorship recognition accuracy on the annotated examples and the Joint Score (J), which additionally accounts for unsuccessful attacks. For Track 2 (Linguistic changes + tokenizer attacks), human evaluation was restricted to examples for which linguistic modifications alone were sufficient to cause model misclassification, independently of any tokenizer-level perturbations.
 
 ### Track 1: Linguistic changes only
 
