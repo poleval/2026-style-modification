@@ -306,8 +306,10 @@ where:
 Human evaluation was conducted on a sample of up to 26 successful
 adversarial examples per submission.
 
-Each selected example was evaluated by three annotators.
-The final human judgment was determined by majority vote.
+Each selected example was evaluated by at least two independent
+annotators. In cases of disagreement, an additional annotation
+was obtained to resolve the conflict. The final human judgment
+was determined by agreement between at least two annotators.
 If all three annotators selected different authors, fractional
 scoring was applied based on the proportion of correct responses.
 
