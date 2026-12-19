@@ -424,18 +424,7 @@ in a Joint Score of 0.
 | 3 | dtomas | 0.70770 |
 
 
-## Overall Ranking
 
-The overall ranking was determined based on the teams'
-positions across the three individual tracks.
-
-| Overall Rank | Team | Track 1 Rank | Track 2 Rank | Track 3 Rank |
-|---:|---|---:|---:|---:|
-| 1 | Zarząd SKN Data Science UEP (olgita000) | 1 | 1 | 1 |
-| 2 | O4 (gofer89) | 2 | 2 | 2 |
-| 3 | dtomas | 3 | 3 | 3 |
-
-Congratulations to all participating teams!
 ## Recommended Literature
 
 The following publications provide background on writing style, human and computational style perception, authorship analysis, and adversarial text modification. They may be useful for developing systems that reduce automatic authorship recognition while preserving human-recognizable stylistic features.
