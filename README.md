@@ -316,17 +316,29 @@ scoring was applied based on the proportion of correct responses.
 Human Accuracy (raw), denoted by $H$, represents the average
 aggregated human score across the annotated examples.
 
-To account for differences in the number of examples eligible
-for human evaluation, the Joint Score ($J$) was calculated as:
+
+The Joint Score ($J$) measures the extent to which a submission
+produces successful adversarial examples that remain recognizable
+to human readers.
 
 $$
-J = H \cdot \frac{N_{\text{annotated}}}{26}
+J = \frac{1}{26}\sum_{i=1}^{N_{\text{annotated}}} h_i
 $$
 
-where $N_{\text{annotated}}$ is the number of annotated examples.
+where:
 
-If no examples were eligible for human evaluation, $J = 0$
-and Human Accuracy (raw) is reported as N/A.
+- $h_i$ is the aggregated human authorship recognition score
+  for example $i$;
+- $N_{\text{annotated}}$ is the number of examples eligible
+  for and subjected to human evaluation;
+- 26 is the target number of examples per submission.
+
+If fewer than 26 examples qualify for human evaluation,
+the remaining positions contribute zero to the Joint Score.
+
+Human Accuracy (raw) is reported separately and measures
+authorship recognition accuracy exclusively across the
+annotated examples.
 
 ### Track 1: Linguistic Changes Only
 
