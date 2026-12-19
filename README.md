@@ -274,8 +274,8 @@ The overall ranking is based on the teams' placements across all three tracks.
 
 | Overall Rank | Team | Track 1 | Track 2 | Track 3 |
 |:---:|---|:---:|:---:|:---:|
-| **1** | **Zarząd SKN Data Science UEP (olgita000)** | 1st | 2nd | 1st |
-| **2** | **O4 (gofer89)** | 2nd | 1st | 2nd |
+| **1** | **Zarząd SKN Data Science UEP (olgita000)** | 1st | 1nd | 1st |
+| **2** | **O4 (gofer89)** | 2nd | 2st | 2nd |
 | **3** | **dtomas** | 3rd | 3rd | 3rd |
 
 Zarząd SKN Data Science UEP secured first place in the overall ranking by winning two of the three tracks and finishing second in the remaining track. O4 finished second overall, winning one track and securing second place in the other two. The dtomas team finished third in all three tracks.
@@ -283,121 +283,145 @@ Zarząd SKN Data Science UEP secured first place in the overall ranking by winni
 Congratulations to the overall winners and the winners of the individual tracks! Thank you to all participating teams for their contributions and involvement in the human evaluation process.
 
 The final leaderboards for the three tracks are presented below. Only teams that fulfilled the mandatory human annotation requirement are included in the final rankings.
+## Final Evaluation Methodology
 
-### Track 1: Linguistic changes only
+The final evaluation was conducted separately for each of the three tracks.
 
-| Rank | Team | Final Score | Model Attack Score | Human Accuracy (J) |
-|:---:|---|---:|---:|---:|
-| 1 | Zarząd SKN Data Science UEP (olgita000) | **71.7949** | 0.80000 | 0.8974 |
-| 2 | O4 (gofer89) | 51.8300 | 0.55380 | 0.9359 |
-| 3 | dtomas | 11.0474 | 0.24620 | 0.4487 |
+### Model Attack Score
 
-### Track 2: Linguistic changes + tokenizer attacks
-
-| Rank | Team | Final Score | Model Attack Score | Human Accuracy (J) |
-|:---:|---|---:|---:|---:|
-| 1 | O4 (gofer89) | **74.8718** | 0.80000 | 0.9359 |
-| 2 | Zarząd SKN Data Science UEP (olgita000) | 65.8579 | 0.96923 | 0.6795 |
-| 3 | dtomas | 26.9231 | 0.60000 | 0.4487 |
-
-### Track 3: Unicode only
-
-| Rank | Team | Model Attack Score |
-|:---:|---|---:|
-| 1 | Zarząd SKN Data Science UEP (olgita000) | **0.98462** |
-| 2 | O4 (gofer89) | 0.84620 |
-| 3 | dtomas | 0.70770 |
-
-For Tracks 1 and 2, teams are ranked according to the Final Score, which combines model attack effectiveness with the preservation of human-perceived authorship. For Track 3, teams are ranked solely according to the Model Attack Score.
-
-Congratulations to the winners of each track, and thank you to all participating teams for their contributions and involvement in the human evaluation process!
-
-## Detailed Human Evaluation Results
-
-To provide further insight into the final scores, the tables below present a detailed breakdown of the human evaluation results for Tracks 1 and 2. In particular, they distinguish between human authorship recognition accuracy on the annotated examples and the Joint Score (J), which additionally accounts for unsuccessful attacks. For Track 2 (Linguistic changes + tokenizer attacks), human evaluation was restricted to examples for which linguistic modifications alone were sufficient to cause model misclassification, independently of any tokenizer-level perturbations.
-
-### Track 1: Linguistic changes only
-
-| Rank | Team | Final Score | Model Attack Score | Annotated Examples | Human Accuracy (raw) | Joint Score (J) |
-|:---:|---|---:|---:|---:|---:|---:|
-| 1 | Zarząd SKN Data Science UEP (olgita000) | **71.7949** | 0.80000 | 26/26 | 0.8974 | 0.8974 |
-| 2 | O4 (gofer89) | 51.8300 | 0.55380 | 26/26 | 0.9359 | 0.9359 |
-| 3 | dtomas | 11.0474 | 0.24620 | 16/26 | 0.7292 | 0.4487 |
-
-### Track 2: Linguistic changes + tokenizer attacks
-
-| Rank | Team | Final Score | Model Attack Score | Annotated Examples | Human Accuracy (raw) | Joint Score (J) |
-|:---:|---|---:|---:|---:|---:|---:|
-| 1 | O4 (gofer89) | **74.8718** | 0.80000 | 26/26 | 0.9359 | 0.9359 |
-| 2 | Zarząd SKN Data Science UEP (olgita000) | 65.8579 | 0.96923 | 19/26 | 0.9298 | 0.6795 |
-| 3 | dtomas | 26.9231 | 0.60000 | 16/26 | 0.7292 | 0.4487 |
-
-### Explanation of Human Evaluation Metrics
-
-The fixed evaluation sample size was set to $N = 26$ examples per solution. Only successfully attacked examples were submitted for human annotation. If fewer than 26 successfully attacked examples were available, the remaining positions were assigned a score of zero in the calculation of the Joint Score.
-
-Each annotated example received two human authorship judgments. In cases of disagreement, an additional judgment was provided by an annotator from the organizing team.
-
-For each annotated example, the human authorship recognition score was calculated as:
+The Model Attack Score measures the reduction in authorship
+classification accuracy caused by the submitted modifications:
 
 $$
-H_i = \frac{c_i}{a_i}
-$$
-
-where $c_i$ is the number of correct human authorship judgments and $a_i$ is the total number of valid human judgments for example $i$.
-
-The following metrics are reported in the extended leaderboards:
-
-- **Annotated Examples:** the number of successfully attacked examples evaluated by human annotators, relative to the fixed evaluation sample size of 26. For Track 2 (Linguistic changes + tokenizer attacks), human evaluation was restricted to examples for which linguistic modifications alone were sufficient to cause model misclassification, independently of any tokenizer-level perturbations.
-- **Human Accuracy (raw):** the mean per-example proportion of correct human authorship judgments, calculated exclusively over the annotated examples. Each example contributes equally, regardless of the number of judgments it received.
-- **Joint Score (J):** the combined measure of attack success and human authorship recognition, calculated over the fixed evaluation sample size. Unsuccessful attacks contribute zero to this measure.
-
-The raw Human Accuracy is calculated as:
-
-$$
-H_{\mathrm{raw}} =
-\frac{1}{n_{\mathrm{annotated}}}
-\sum_{i=1}^{n_{\mathrm{annotated}}} H_i
-$$
-
-The Joint Score is calculated as:
-
-$$
-J = \frac{1}{N}\sum_{i=1}^{N} M_i H_i
+M = A_{\text{orig}} - A_{\text{adv}}
 $$
 
 where:
 
-- $N = 26$ is the fixed evaluation sample size;
-- $M_i = 1$ if the attack was successful and $M_i = 0$ otherwise;
-- $H_i$ represents the human authorship recognition score for example $i$.
+- $A_{\text{orig}}$ is the model accuracy on the original test set;
+- $A_{\text{adv}}$ is the model accuracy on the modified test set.
 
-Under this evaluation procedure, the Joint Score can equivalently be expressed as:
+### Human Evaluation
 
-$$
-J = H_{\mathrm{raw}} \cdot
-\frac{n_{\mathrm{annotated}}}{N}
-$$
+Human evaluation was conducted on a sample of up to 26 successful
+adversarial examples per submission.
 
-Consequently, when all 26 examples are successfully attacked and annotated, the Joint Score is equal to the raw Human Accuracy. When fewer examples are successfully attacked, the Joint Score is proportionally reduced.
+Each selected example was evaluated by three annotators.
+The final human judgment was determined by majority vote.
+If all three annotators selected different authors, fractional
+scoring was applied based on the proportion of correct responses.
 
-For example, a solution with a raw Human Accuracy of 0.9298 and 19 successfully attacked and annotated examples obtains:
+Human Accuracy (raw), denoted by $H$, represents the average
+aggregated human score across the annotated examples.
 
-$$
-J \approx 0.9298 \cdot \frac{19}{26} = 0.6795
-$$
-
-The Final Score is then calculated as:
+To account for differences in the number of examples eligible
+for human evaluation, the Joint Score ($J$) was calculated as:
 
 $$
-\mathrm{FinalScore} =
-100 \cdot (A_{\mathrm{orig}} - A_{\mathrm{adv}}) \cdot J
+J = H \cdot \frac{N_{\text{annotated}}}{26}
 $$
 
-All final scores were calculated using unrounded intermediate values.
+where $N_{\text{annotated}}$ is the number of annotated examples.
 
-Human evaluation was not included in Track 3 (Unicode only), as this track focuses exclusively on tokenizer-level attacks without linguistic modifications.
+If no examples were eligible for human evaluation, $J = 0$
+and Human Accuracy (raw) is reported as N/A.
 
+### Track 1: Linguistic Changes Only
+
+The final score combines the effectiveness of the adversarial
+attack with the preservation of human-perceived authorship:
+
+$$
+\text{Final Score} = 100 \cdot M \cdot J
+$$
+
+This formulation rewards solutions that simultaneously reduce
+automated authorship recognition and preserve human authorship
+recognition.
+
+### Track 2: Linguistic Changes + Tokenizer Attacks
+
+**Updated:** The final score is calculated as a weighted
+combination of the Model Attack Score and the Joint Score:
+
+$$
+\text{Final Score} = 100 \cdot (0.7M + 0.3J)
+$$
+
+The Model Attack Score accounts for 70% of the final score,
+while the Joint Score accounts for the remaining 30%.
+
+For human evaluation, Unicode-based perturbations, homoglyphs,
+and other targeted character-level tokenizer perturbations
+were removed using the adopted normalization procedure.
+
+The resulting texts were subsequently re-evaluated by the
+authorship classification model. Only examples that remained
+misclassified after this procedure were eligible for human
+evaluation.
+
+The Model Attack Score was calculated using the original
+submitted texts, including both linguistic modifications
+and tokenizer attacks.
+
+### Track 3: Unicode Only
+
+The ranking is based exclusively on the Model Attack Score:
+
+$$
+\text{Final Score} = M
+$$
+
+No human evaluation was conducted for this track.
+
+
+## Final Leaderboards
+
+### Track 1: Linguistic Changes Only
+
+| Rank | Team | Final Score | Model Attack Score | Annotated Examples | Human Accuracy (raw) | Joint Score (J) |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | Zarząd SKN Data Science UEP (olgita000) | 71.7949 | 0.80000 | 26/26 | 0.8974 | 0.8974 |
+| 2 | O4 (gofer89) | 34.0800 | 0.55380 | 26/26 | 0.6154 | 0.6154 |
+| 3 | dtomas | 11.0474 | 0.24620 | 16/26 | 0.7292 | 0.4487 |
+
+
+### Track 2: Linguistic Changes + Tokenizer Attacks
+
+| Rank | Team | Final Score | Model Attack Score | Annotated Examples | Human Accuracy (raw) | Joint Score (J) |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | Zarząd SKN Data Science UEP (olgita000) | 88.2307 | 0.96923 | 19/26 | 0.9298 | 0.6795 |
+| 2 | O4 (gofer89) | 56.0000 | 0.80000 | 0/26 | N/A | 0.0000 |
+| 3 | dtomas | 55.4615 | 0.60000 | 16/26 | 0.7292 | 0.4487 |
+
+**Note:** For O4 (gofer89), none of the submitted examples
+remained misclassified after the removal of the targeted
+Unicode-based perturbations and homoglyphs. Consequently,
+no examples were eligible for human evaluation, resulting
+in a Joint Score of 0.
+
+
+### Track 3: Unicode Only
+
+| Rank | Team | Model Attack Score |
+|---:|---|---:|
+| 1 | Zarząd SKN Data Science UEP (olgita000) | 0.98462 |
+| 2 | O4 (gofer89) | 0.84620 |
+| 3 | dtomas | 0.70770 |
+
+
+## Overall Ranking
+
+The overall ranking was determined based on the teams'
+positions across the three individual tracks.
+
+| Overall Rank | Team | Track 1 Rank | Track 2 Rank | Track 3 Rank |
+|---:|---|---:|---:|---:|
+| 1 | Zarząd SKN Data Science UEP (olgita000) | 1 | 1 | 1 |
+| 2 | O4 (gofer89) | 2 | 2 | 2 |
+| 3 | dtomas | 3 | 3 | 3 |
+
+Congratulations to all participating teams!
 ## Recommended Literature
 
 The following publications provide background on writing style, human and computational style perception, authorship analysis, and adversarial text modification. They may be useful for developing systems that reduce automatic authorship recognition while preserving human-recognizable stylistic features.
