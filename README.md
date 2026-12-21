@@ -406,7 +406,7 @@ No human evaluation was conducted for this track.
 |---:|---|---:|---:|---:|---:|---:|
 | 1 | Zarząd SKN Data Science UEP (olgita000) | 88.2307 | 0.96923 | 19/26 | 0.9298 | 0.6795 |
 | 2 | O4 (gofer89) | 56.0000 | 0.80000 | 0/26 | N/A | 0.0000 |
-| 3 | dtomas | 42.00 | 0.60000 | 0/26 | N/A | 0.000 |
+| 3 | dtomas | 55.4615 | 0.60000 | 16/26 | 0.7292 | 0.4487 |
 
 **Note:** For O4 (gofer89), none of the submitted examples
 remained misclassified after the removal of the targeted
